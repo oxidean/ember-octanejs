@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "WI-0001",
+  "title": "Example applications for benchmarking and testing",
+  "state": "archived",
+  "profile": "normal",
+  "current_stage": "retrospective",
+  "created_at": "2026-12-09T17:54:51Z",
+  "updated_at": "2026-12-09T18:26:10Z",
+  "git_baseline": "2c332a39b9e6b9dbb211a5ff132713c24b7ba3a7"
+}

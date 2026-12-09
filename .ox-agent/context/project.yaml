@@ -1,0 +1,17 @@
+schema_version: 1
+name: ember-octanejs
+test_command: npx pnpm test
+build_command: npx pnpm build
+lint_command: npx pnpm lint
+dev_command: npx pnpm start
+package_manager: pnpm (invoke as `npx pnpm` — volta shim is a broken corepack stub)
+toolchain: node 26.x (volta), vite 8, @embroider/vite, octane 0.32.2, @octanejs/vite-plugin 0.8.0, @tsrx/oxc 0.24.0
+test_browser: headless Chrome via testem (/opt/google/chrome/chrome)
+notes:
+  - Single-package v2 addon blueprint (@ember/addon-blueprint): src/ is the
+    published addon, demo-app/ is the dev app (ember-strict-application-resolver),
+    tests/ is the QUnit suite built by vite.config.mjs via tests/index.html.
+  - vite dev serves any index.html under root — extra apps can live under
+    examples/<name>/index.html without new packages.
+standards:
+  - context/standards/conventions.md

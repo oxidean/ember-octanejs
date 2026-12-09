@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8" />
+    <title>ember-octanejs · edge cases</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; }
+      .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 1rem 0; }
+      .slot { border: 1px solid #cbd5e1; min-height: 60px; padding: 8px; }
+      [data-test-churn-cell][data-variant='a'] { background: #ecfeff; }
+      [data-test-churn-cell][data-variant='b'] { background: #fef3c7; }
+      .empty { color: #94a3b8; font-style: italic; }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import { App } from './app';
+      App.create({});
+    </script>
+  </body>
+</html>

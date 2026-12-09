@@ -1,0 +1,36 @@
+schema_version: 1
+generated_at: "2026-12-09T18:26:15Z"
+files:
+    - path: context/decisions/ADR-0001-example-apps-hosting.md
+      sha256: ea7e9e9e434ede8eb2f440058eae3a927ebba036257a3b5d5e2193389d652f33
+      bytes: 1611
+      kind: decision
+    - path: context/decisions/ADR-0002-hash-routing-examples.md
+      sha256: bde5a032c1a640d43ebc359c6858bfe6f09b2a43ea58816c060de2288e16f102
+      bytes: 827
+      kind: decision
+    - path: context/project.yaml
+      sha256: 91bd29ae8f4713babbc3d4230242efafe24a43ceb3df4d108aa967d29f92b69c
+      bytes: 844
+      kind: project
+    - path: context/specs/README.md
+      sha256: 8ca0caa948d3d256dc6bafe38c45bd9bda8377ea27f703de2d5393cb05af4a1c
+      bytes: 2212
+      kind: spec
+    - path: context/specs/bridge-architecture.md
+      sha256: b2e4552b4271b93e035fd7622238d0b96a34dab84c5e53792837ffb5b71ebf4e
+      bytes: 3084
+      kind: spec
+      covers:
+        - src/**
+        - tests/**
+        - demo-app/**
+        - vite.config.mjs
+    - path: context/specs/example-applications-for-benchmarking-and-testin.md
+      sha256: d1235b8afb8e7e75af0395c85cdfe20854d4ed999e273f1663f54628189769ca
+      bytes: 5310
+      kind: spec
+    - path: context/standards/conventions.md
+      sha256: 912e1b6044d02d99d7e7c97e52bad78b9e17443d7213fab9e79e90bbf925f245
+      bytes: 1425
+      kind: standard
