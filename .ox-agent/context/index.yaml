@@ -1,5 +1,5 @@
 schema_version: 1
-generated_at: "2026-12-09T18:03:44Z"
+generated_at: "2026-12-09T18:26:15Z"
 files:
     - path: context/decisions/ADR-0001-example-apps-hosting.md
       sha256: ea7e9e9e434ede8eb2f440058eae3a927ebba036257a3b5d5e2193389d652f33
@@ -26,6 +26,10 @@ files:
         - tests/**
         - demo-app/**
         - vite.config.mjs
+    - path: context/specs/example-applications-for-benchmarking-and-testin.md
+      sha256: d1235b8afb8e7e75af0395c85cdfe20854d4ed999e273f1663f54628189769ca
+      bytes: 5310
+      kind: spec
     - path: context/standards/conventions.md
       sha256: 912e1b6044d02d99d7e7c97e52bad78b9e17443d7213fab9e79e90bbf925f245
       bytes: 1425
