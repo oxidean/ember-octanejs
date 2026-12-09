@@ -15,6 +15,7 @@ class TestApp extends EmberApp {
   modules = {
     './router': Router,
     ...import.meta.glob('./services/**/*', { eager: true }),
+    ...import.meta.glob('./routes/**/*', { eager: true }),
     ...import.meta.glob('./templates/**/*', { eager: true }),
   };
 }

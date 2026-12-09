@@ -23,19 +23,10 @@
       "const": "ox-agent/code-review"
     },
     "status": {
-      "enum": [
-        "complete",
-        "blocked",
-        "failed"
-      ]
+      "enum": ["complete", "blocked", "failed"]
     },
     "verdict": {
-      "enum": [
-        "pass",
-        "pass_with_notes",
-        "needs_rework",
-        "blocked"
-      ]
+      "enum": ["pass", "pass_with_notes", "needs_rework", "blocked"]
     },
     "summary": {
       "type": "string"
@@ -50,9 +41,7 @@
           },
           {
             "type": "object",
-            "required": [
-              "path"
-            ],
+            "required": ["path"],
             "properties": {
               "path": {
                 "type": "string",
@@ -69,20 +58,10 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "severity",
-          "message",
-          "citation"
-        ],
+        "required": ["severity", "message", "citation"],
         "properties": {
           "severity": {
-            "enum": [
-              "critical",
-              "major",
-              "minor",
-              "trivial",
-              "info"
-            ],
+            "enum": ["critical", "major", "minor", "trivial", "info"],
             "description": "Review severity rank \u2014 findings are expected severity-ranked."
           },
           "message": {
@@ -164,10 +143,7 @@
     },
     "next_action": {
       "type": "object",
-      "required": [
-        "type",
-        "reason"
-      ],
+      "required": ["type", "reason"],
       "properties": {
         "type": {
           "enum": [
@@ -199,25 +175,17 @@
       "if": {
         "properties": {
           "verdict": {
-            "enum": [
-              "pass",
-              "pass_with_notes"
-            ]
+            "enum": ["pass", "pass_with_notes"]
           }
         },
-        "required": [
-          "verdict"
-        ]
+        "required": ["verdict"]
       },
       "then": {
         "properties": {
           "next_action": {
             "properties": {
               "type": {
-                "enum": [
-                  "advance_stage",
-                  "complete"
-                ]
+                "enum": ["advance_stage", "complete"]
               }
             },
             "description": "a passing verdict may only advance the stage or complete the run"
@@ -232,19 +200,14 @@
             "const": "needs_rework"
           }
         },
-        "required": [
-          "verdict"
-        ]
+        "required": ["verdict"]
       },
       "then": {
         "properties": {
           "next_action": {
             "properties": {
               "type": {
-                "enum": [
-                  "retry",
-                  "escalate"
-                ]
+                "enum": ["retry", "escalate"]
               }
             },
             "description": "needs_rework must retry the run or escalate \u2014 never advance"
@@ -259,19 +222,14 @@
             "const": "blocked"
           }
         },
-        "required": [
-          "verdict"
-        ]
+        "required": ["verdict"]
       },
       "then": {
         "properties": {
           "next_action": {
             "properties": {
               "type": {
-                "enum": [
-                  "escalate",
-                  "await_input"
-                ]
+                "enum": ["escalate", "await_input"]
               }
             },
             "description": "a blocked verdict escalates or files an input request"

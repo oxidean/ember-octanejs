@@ -17,8 +17,9 @@
 
 ## Running tests
 
-- `pnpm test` – Runs the test suite on the current Ember version
-- `pnpm test:watch` – Runs the test suite in "watch mode"
+- `pnpm test` – Builds `dist/` implicitly? No — run `pnpm build` first: the test
+  bundle imports the addon's built `dist/` output, so `pnpm test` alone runs
+  stale code. Use `pnpm build && pnpm test` after changing `src/`.
 
 ## Running the test application
 

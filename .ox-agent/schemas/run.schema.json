@@ -35,21 +35,11 @@
     },
     "adapter": {
       "type": "string",
-      "enum": [
-        "manual",
-        "spawn-cli",
-        "webhook",
-        "api"
-      ]
+      "enum": ["manual", "spawn-cli", "webhook", "api"]
     },
     "status": {
       "type": "string",
-      "enum": [
-        "pending",
-        "collected",
-        "retry",
-        "failed"
-      ]
+      "enum": ["pending", "collected", "retry", "failed"]
     },
     "packet_path": {
       "type": "string"

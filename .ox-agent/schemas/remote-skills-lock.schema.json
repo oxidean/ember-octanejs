@@ -2,10 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://ox-agent.dev/schemas/remote-skills-lock.schema.json",
   "type": "object",
-  "required": [
-    "schema_version",
-    "skills"
-  ],
+  "required": ["schema_version", "skills"],
   "properties": {
     "schema_version": {
       "const": 1
@@ -14,13 +11,7 @@
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "required": [
-          "name",
-          "source",
-          "sha",
-          "installed_at",
-          "files"
-        ],
+        "required": ["name", "source", "sha", "installed_at", "files"],
         "properties": {
           "name": {
             "type": "string",

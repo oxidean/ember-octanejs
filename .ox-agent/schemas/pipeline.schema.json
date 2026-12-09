@@ -2,11 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://ox-agent.dev/schemas/pipeline.schema.json",
   "type": "object",
-  "required": [
-    "name",
-    "version",
-    "steps"
-  ],
+  "required": ["name", "version", "steps"],
   "properties": {
     "name": {
       "type": "string",
@@ -20,10 +16,7 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "skill"
-        ],
+        "required": ["id", "skill"],
         "properties": {
           "id": {
             "type": "string",

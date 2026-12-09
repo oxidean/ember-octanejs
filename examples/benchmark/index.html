@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8" />
+    <title>ember-octanejs · benchmark</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 4px; }
+      [data-test-bench-cell] { border: 1px solid #ccc; padding: 4px; font-size: 11px; display: flex; justify-content: space-between; }
+      button { margin-right: 8px; }
+      [data-test-bench-result] { font-family: monospace; margin: 1rem 0; }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import { App } from './app';
+      App.create({});
+    </script>
+  </body>
+</html>

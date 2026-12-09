@@ -4,13 +4,17 @@ import {
   setComponentTemplate,
 } from '@ember/component';
 import { precompileTemplate } from '@ember/template-compilation';
+import { tracked } from '@glimmer/tracking';
 import type Owner from '@ember/owner';
 import type { ComponentLike } from '@glint/template';
 import OctaneMountModifier from './modifiers/octane-mount.ts';
 
 class OctaneComponentState {
-  componentDef: unknown;
-  namedArgs: object;
+  // @tracked so updateComponent()'s write actually invalidates the
+  // {{octaneMount}} arg references in MOUNT_TEMPLATE — plain fields would
+  // produce const-tagged references and rely on incidental re-validation.
+  @tracked componentDef: unknown;
+  @tracked namedArgs: object;
 
   constructor(componentDef: unknown, namedArgs: object) {
     this.componentDef = componentDef;
@@ -106,5 +110,8 @@ setComponentTemplate(MOUNT_TEMPLATE, OctaneShimBase);
 export function octaneComponent<P = object>(componentDef: unknown) {
   return class OctaneComponent extends OctaneShimBase {
     static componentDef = componentDef;
-  } as unknown as ComponentLike<{ Args: { Named: P } }>;
+  } as unknown as ComponentLike<{
+    Element: HTMLDivElement;
+    Args: { Named: P };
+  }>;
 }

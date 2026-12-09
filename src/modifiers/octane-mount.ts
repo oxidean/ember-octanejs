@@ -37,15 +37,34 @@ export default class OctaneMountModifier extends Modifier<OctaneMountSignature> 
     [component, props]: [unknown, object | undefined],
     named: Record<string, unknown>,
   ) {
-    if (!component) return;
-
     if (!this.#owns) {
       this.#owns = true;
-      registerDestructor(this, () => this.#root?.unmount());
+      registerDestructor(this, () => {
+        try {
+          this.#root?.unmount();
+        } catch {
+          // teardown must not break Ember's destroy chain
+        }
+      });
     }
+
+    if (!component) {
+      // A falsy component unmounts the island — a stale root would keep the
+      // old subtree mounted, subscribed, and interactive.
+      this.#root?.unmount();
+      this.#root = undefined;
+      return;
+    }
+
     this.#root ??= createRoot(element);
 
     const allProps = { ...(props ?? {}), ...named };
+    // NOTE: `modify` runs inside a tracked frame — Ember tags read during
+    // the synchronous render (service state via useService/useEmber) are
+    // consumed by that frame, so service writes also re-trigger `modify`
+    // on top of the intended useSyncExternalStore path (harmless duplicate
+    // update). An Octane component writing Ember tracked state *during
+    // render* would trip the backtracking assertion.
     const token = octaneWaiter.beginAsync();
     try {
       // flushSync so the mount/update is in the DOM before `modify` returns

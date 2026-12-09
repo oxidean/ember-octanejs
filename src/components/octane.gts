@@ -9,7 +9,6 @@ export interface OctaneSignature {
     props?: object;
   };
   Element: HTMLDivElement;
-  Blocks: { default: [] };
 }
 
 /**

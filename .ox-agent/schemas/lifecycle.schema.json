@@ -2,10 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://ox-agent.dev/schemas/lifecycle.schema.json",
   "type": "object",
-  "required": [
-    "schema_version",
-    "states"
-  ],
+  "required": ["schema_version", "states"],
   "properties": {
     "schema_version": {
       "const": 1
@@ -22,10 +19,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "from",
-          "to"
-        ],
+        "required": ["from", "to"],
         "properties": {
           "from": {
             "type": "string",
@@ -42,9 +36,7 @@
           },
           "gate": {
             "type": "string",
-            "enum": [
-              "human"
-            ]
+            "enum": ["human"]
           }
         },
         "additionalProperties": true

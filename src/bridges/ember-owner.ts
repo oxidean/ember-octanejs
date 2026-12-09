@@ -29,7 +29,17 @@ let listening = false;
 
 function onFlushEnd() {
   emberRenderEpoch++;
-  for (const cb of [...renderSubscribers]) cb();
+  // Isolate subscribers: one throwing `useEmber` getter must not starve the
+  // rest of the fan-out. `import Ember from 'ember'` doesn't resolve under
+  // Embroider, so errors are surfaced via console.error — rethrowing out of
+  // backburner's 'end' event would only reach the global error handler.
+  for (const cb of [...renderSubscribers]) {
+    try {
+      cb();
+    } catch (e) {
+      console.error('[ember-octanejs] useEmber subscriber failed:', e);
+    }
+  }
 }
 
 /**
@@ -47,6 +57,10 @@ export function onEmberRender(onStoreChange: () => void): () => void {
   }
   return () => {
     renderSubscribers.delete(onStoreChange);
+    if (renderSubscribers.size === 0 && listening) {
+      listening = false;
+      _backburner.off('end', onFlushEnd);
+    }
   };
 }
 
@@ -55,7 +69,10 @@ export function onEmberRender(onStoreChange: () => void): () => void {
  *
  * `getter` runs inside Octane's `useSyncExternalStore` snapshot contract:
  * it is called on every Ember flush end; when the returned value changes
- * (Object.is), the component re-renders.
+ * (Object.is), the component re-renders. The getter must return a stable
+ * value per state — returning a fresh object each call (`() => ({...})`)
+ * will re-render on every flush; derive in Ember and return primitives
+ * or stable references.
  *
  * Prefer this over `useService` when you only need a value — it re-renders
  * only when the value actually changes, not on every Ember flush.

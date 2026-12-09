@@ -17,8 +17,10 @@ Requires the Vite/Embroider build pipeline (`@embroider/vite`). Classic ember-cl
 
 ```ts
 // vite.config.ts
+import { defineConfig } from 'vite';
+import { extensions, ember } from '@embroider/vite';
+import { babel } from '@rollup/plugin-babel';
 import { octane } from '@octanejs/vite-plugin';
-import { ember } from '@embroider/vite';
 
 export default defineConfig({
   plugins: [
@@ -28,6 +30,13 @@ export default defineConfig({
     octane({ requireDirective: true }),
     babel({ babelHelpers: 'inline', extensions }),
   ],
+  resolve: {
+    // REQUIRED: the octane plugin seeds resolve.extensions (adding .tsrx)
+    // before ember()'s "only if unset" config hook runs, which would drop
+    // .gts/.gjs and break extensionless .gts imports. Declare the full
+    // list explicitly instead.
+    extensions: [...extensions, '.tsrx'],
+  },
 });
 ```
 
@@ -43,12 +52,15 @@ For TypeScript, enable `allowArbitraryExtensions` and give each `.tsrx` file a s
 ### 1. `{{octane-mount}}` — the primitive
 
 ```gjs
+import octaneMount from 'ember-octanejs/modifiers/octane-mount';
 import { Counter } from './counter.tsrx';
 
 <template>
-  <div {{octane-mount Counter (hash start=5) onBump=this.save}} />
+  <div {{octaneMount Counter (hash start=5) onBump=this.save}} />
 </template>
 ```
+
+(In loose-mode/hbs templates the dasherized `{{octane-mount}}` name also works.)
 
 Positional args: `[component, propsObject]`. Named args merge into props. Whenever any argument's tracked value invalidates, the subtree re-renders with a fresh props snapshot — this is where Ember's pull-based invalidation is translated into Octane's push.
 
@@ -86,7 +98,7 @@ The route's `@model` and `@controller` arrive as Octane props. Constraints: name
 import { useService, useEmber, useRouter } from 'ember-octanejs';
 
 export function SessionPanel() @{
-  const session = useService('session');                    // DI lookup
+  const session = useService<SessionService>('session');    // DI lookup (generic types it)
   const name = useEmber(() => session.currentUser.name);    // fine-grained reactive read
   const router = useRouter();                               // router service
 
@@ -161,7 +173,7 @@ tests/                        # qunit suite incl. route-level test
 
 ## Compatibility
 
-- Ember ≥ 6.x, Vite/Embroider build (`@embroider/vite`)
+- Ember ≥ 5.8 (LTS tested via .try.mjs scenarios), Vite/Embroider build (`@embroider/vite`)
 - `octane` ≥ 0.32 (beta — pin exact versions)
 - Node ≥ 22.22.2
 

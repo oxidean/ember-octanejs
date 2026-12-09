@@ -2,21 +2,14 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://ox-agent.dev/schemas/config.schema.json",
   "type": "object",
-  "required": [
-    "schema_version",
-    "project",
-    "workflow",
-    "skills"
-  ],
+  "required": ["schema_version", "project", "workflow", "skills"],
   "properties": {
     "schema_version": {
       "const": 1
     },
     "project": {
       "type": "object",
-      "required": [
-        "name"
-      ],
+      "required": ["name"],
       "properties": {
         "name": {
           "type": "string",
@@ -30,10 +23,7 @@
     },
     "workflow": {
       "type": "object",
-      "required": [
-        "default_profile",
-        "profiles"
-      ],
+      "required": ["default_profile", "profiles"],
       "properties": {
         "default_profile": {
           "type": "string",
@@ -56,9 +46,7 @@
     },
     "skills": {
       "type": "object",
-      "required": [
-        "enabled"
-      ],
+      "required": ["enabled"],
       "properties": {
         "enabled": {
           "type": "array",

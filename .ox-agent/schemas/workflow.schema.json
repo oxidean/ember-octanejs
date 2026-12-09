@@ -2,11 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://ox-agent.dev/schemas/workflow.schema.json",
   "type": "object",
-  "required": [
-    "name",
-    "version",
-    "stages"
-  ],
+  "required": ["name", "version", "stages"],
   "properties": {
     "name": {
       "type": "string",
