@@ -17,9 +17,10 @@
 
 ## Running tests
 
-- `pnpm test` – Builds `dist/` implicitly? No — run `pnpm build` first: the test
-  bundle imports the addon's built `dist/` output, so `pnpm test` alone runs
-  stale code. Use `pnpm build && pnpm test` after changing `src/`.
+- `pnpm test` – Builds `dist/` then runs the QUnit suite in Chrome (the test
+  bundle imports the addon's built `dist/` output — the script builds first)
+- `pnpm test:e2e` – Builds `dist/` then drives the `examples/` apps in Chrome
+  via playwright-core (`CHROME_PATH` env var overrides the browser binary)
 
 ## Running the test application
 

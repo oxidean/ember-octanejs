@@ -10,12 +10,9 @@
   "author": "oxidean",
   "packageManager": "pnpm@10.34.9",
   "engines": {
-    "node": ">= 20.19"
+    "node": ">= 22.22.2"
   },
   "main": "./dist/index.js",
-  "imports": {
-    "#src/*": "./src/*"
-  },
   "exports": {
     ".": {
       "types": "./declarations/index.d.ts",
@@ -46,8 +43,8 @@
     "lint:types": "ember-tsc --noEmit",
     "prepack": "rollup --config",
     "start": "vite dev",
-    "test": "vite build --mode=development --out-dir dist-tests && testem --file testem.cjs ci --port 0",
-    "test:e2e": "node tests/e2e/examples.spec.mjs"
+    "test": "pnpm build && vite build --mode=development --out-dir dist-tests && testem --file testem.cjs ci --port 0",
+    "test:e2e": "pnpm build && node tests/e2e/examples.spec.mjs"
   },
   "dependencies": {
     "@ember/test-waiters": "^4.1.2",

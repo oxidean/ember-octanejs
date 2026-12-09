@@ -158,6 +158,20 @@ Each runtime is blind to the other's invalidation — an Octane `setState` doesn
 
 See [Tradeoffs](#tradeoffs-honest-list). Short version: FastBoot, boundary re-render granularity, lost Ember primitives inside subtrees, two mental models, beta dependencies.
 
+## Examples
+
+Three runnable apps ship in `examples/` and are served by the same dev server
+(`pnpm start` → http://localhost:4200/examples/&lt;name&gt;/):
+
+- `examples/benchmark/` — mount/prop-push timings across 50–200 islands
+- `examples/dashboard/` — stat-card islands, a live service-bridge ticker,
+  and a whole route rendered via `octaneComponent()`
+- `examples/edge-cases/` — churn stress: mount/unmount, variant swaps,
+  rapid prop pushes across sibling islands
+
+`pnpm test:e2e` drives all three in Chrome (playwright-core; set
+`CHROME_PATH` if Chrome isn't at `/opt/google/chrome/chrome`).
+
 ## Layout
 
 ```
@@ -168,7 +182,8 @@ src/
   bridges/ember-owner.ts      # EmberOwnerContext, useService/useEmber/useRouter
   -private/waiter.ts          # ember-test-waiters integration
 demo-app/                     # runnable demo (pnpm start)
-tests/                        # qunit suite incl. route-level test
+examples/                     # benchmark / dashboard / edge-cases apps
+tests/                        # qunit suite (pnpm test) + e2e harness (pnpm test:e2e)
 ```
 
 ## Compatibility

@@ -3,7 +3,6 @@ import { service } from '@ember/service';
 import { on } from '@ember/modifier';
 import { hash } from '@ember/helper';
 import { Octane } from 'ember-octanejs';
-import { ChurnCell } from '../../shared/octane/churn-cell.tsrx';
 import type ChurnService from '../services/churn.ts';
 
 export default class ApplicationTemplate extends Component {
@@ -13,8 +12,9 @@ export default class ApplicationTemplate extends Component {
     <h1>ember-octanejs edge cases</h1>
 
     <p>
-      Rapid mount/unmount churn, component-variant swaps (Octane remounts on
-      type change), sibling isolation, and a fast prop-push tick.
+      Rapid mount/unmount churn (if-toggles destroy/create host elements),
+      component-type swaps (Octane remounts the subtree on a different component
+      type), sibling isolation, and a fast prop-push tick.
     </p>
 
     <button
@@ -42,12 +42,8 @@ export default class ApplicationTemplate extends Component {
         <div class="slot" data-test-slot={{index}}>
           {{#if slot.on}}
             <Octane
-              @component={{ChurnCell}}
-              @props={{hash
-                variant=slot.variant
-                tick=this.churn.tick
-                slot=index
-              }}
+              @component={{slot.component}}
+              @props={{hash tick=this.churn.tick slot=index}}
             />
           {{else}}
             <span class="empty">unmounted</span>

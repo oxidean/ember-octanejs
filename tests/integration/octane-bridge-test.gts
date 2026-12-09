@@ -26,7 +26,6 @@ declare global {
     __octaneMounts?: number;
     __octaneCleanups?: number;
     __throwNextGetter?: boolean;
-    __emberErrors?: unknown[];
   }
 }
 

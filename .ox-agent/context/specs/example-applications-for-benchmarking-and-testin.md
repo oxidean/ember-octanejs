@@ -108,3 +108,17 @@ Correctness stress surface (feeds QUnit-style scenarios through real pages).
 - Each example page loads at `/examples/<name>/` on `vite dev`.
 - No changes to published API surface; spec of record
   (context/specs/bridge-architecture.md) stays truthful.
+
+## As-shipped deltas (recorded 2026-12-09)
+
+- Harness is a single `tests/e2e/examples.spec.mjs` using `playwright-core`
+  + system Chrome (not `@playwright/test` + per-app spec files) — lighter
+  dependency, no browser download.
+- App scope trimmed: benchmark = mount/prop-push timing grid; dashboard =
+  cards + ticker + report route; edge-cases = 8-slot churn. The richer
+  sections (session/feed/deep-dive, signal-prop, error-boundary) remain
+  future work.
+- Edge-cases variant swaps use two real component types (ChurnCellA/B),
+  exercising Octane's different-type remount, not a prop change.
+- `pnpm test`/`pnpm test:e2e` run `pnpm build` first — self-imports
+  resolve through dist/.

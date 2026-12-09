@@ -1,9 +1,10 @@
 import Service from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import { ChurnCellA, ChurnCellB } from '../../shared/octane/churn-cell.tsrx';
 
 export interface Slot {
   on: boolean;
-  variant: 'a' | 'b';
+  component: unknown;
 }
 
 export default class ChurnService extends Service {
@@ -12,7 +13,7 @@ export default class ChurnService extends Service {
   @tracked ops = 0;
   @tracked slots: Slot[] = Array.from({ length: 8 }, () => ({
     on: true,
-    variant: 'a' as const,
+    component: ChurnCellA,
   }));
 
   #timer?: number;
@@ -33,13 +34,15 @@ export default class ChurnService extends Service {
     this.tick++;
     const i = Math.floor(Math.random() * this.slots.length);
     const slot = this.slots[i]!;
-    // flip on/off or swap the component variant — both force boundary churn
+    // either toggle mountedness (Ember {{if}} destroys/creates the host
+    // element) or swap the component type (Octane remounts the subtree on
+    // a different component type per Root.render's contract)
     const next =
       Math.random() < 0.4
         ? { ...slot, on: !slot.on }
         : {
             ...slot,
-            variant: slot.variant === 'a' ? ('b' as const) : ('a' as const),
+            component: slot.component === ChurnCellA ? ChurnCellB : ChurnCellA,
           };
     this.slots = this.slots.map((s, j) => (j === i ? next : s));
     this.ops++;
